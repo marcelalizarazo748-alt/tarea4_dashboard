@@ -18,12 +18,12 @@ pip install -r requirements.txt
 4. Ejecutar la aplicación:streamlit run app.py
 Abrir en el navegador la dirección http://localhost:8501 (usualmente se abre automaticamente).
 
-# Estructura del repositorio
-app.py                             Código del dashboard
-Life Expectancy Data.csv           Datos (2938 registros, 22 variables)
-requirements.txt                   Librerías necesarias
-README.md                          Este documento
-captura_dashboard.png              Captura de pantalla
+# Estructura
+app.py                   Código del dashboard
+Life Expectancy Data.csv Datos (344 registros, 8 variables)
+requirements.txt         Librerías necesarias
+README.md                Este documento
+captura_dashboard.png    Captura de pantalla
 
 # Autor
 Carol Marcela Lizarazo Sanchez· Programación para el análisis de datos · Universidad Nacional Abierta y a Distancia (UNAD) · Diciembre2026
