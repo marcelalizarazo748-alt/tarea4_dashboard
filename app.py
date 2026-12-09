@@ -180,7 +180,7 @@ with tab3:
 
         with st.expander("Ver detalle técnico de la prueba"):
             st.write(f"- Estadístico t: `{t_stat:.4f}`")
-            st.write(f"- Valor p (p-value): `{p_val:.4e}`")
+            st.write(f"- Valor p (p-value): `{'< 0.0001' if p_val < 0.0001 else f'{p_val:.4f}'}`")
             st.write(f"- Registros válidos en Developed: `{len(le_dev)}` | en Developing: `{len(le_devg)}`")
     else:
         st.warning("No hay suficientes registros válidos para ejecutar la prueba estadística.")
