@@ -20,22 +20,19 @@ pip install -r requirements.txt
 Abrir en el navegador la dirección http://localhost:8501 (usualmente se abre automaticamente).
 
 # Hallazgos
- #### ¿Qué analicé?
-Revisé la información de esperanza de vida y desarrollo usando datos ya depurados, equilibrando las escalas de distintas variables para compararlas de forma justa, 
+
+con la información de esperanza de vida y desarrollo usando datos ya depurados, equilibrando las escalas de distintas variables para compararlas de forma justa, 
 resumiendo los patrones principales del conjunto de datos y analizando cada gráfico con información tratada para cumplir los objetivos del estudio.
 
-#### ¿Qué encontré?
-Encontré diferencias claras en la variabilidad y magnitud de variables como la esperanza de vida
+Se encontraron diferencias claras en la variabilidad y magnitud de variables como la esperanza de vida
 y el nivel económico (*GDP*): la esperanza de vida se mueve en un rango más acotado,
 mientras que el ingreso económico presenta saltos muy amplios entre países. Además,
 se observan dinámicas propias en las condiciones de salud y una menor expectativa de vida en los adultos en ciertos contextos.
 
-#### ¿Qué significa?
-Significa que no podemos leer todos los indicadores bajo la misma regla ni mirar solo promedios generales, 
+Esto significa que no podemos leer todos los indicadores bajo la misma regla ni mirar solo promedios generales, 
 porque las diferencias de escala y las condiciones particulares de cada grupo o etapa de vida influyen en los resultados.
 También implica que los datos faltantes no son un detalle menor: si existen vacíos relevantes y no se consideran, pueden distorsionar la lectura real del panorama.
 
-#### ¿Qué se recomendaría?
 En salud pública, conviene usar estos hallazgos como guía para orientar dónde enfocar acciones, 
 recursos y programas de prevención, especialmente en los grupos con mayor rezago. Al mismo tiempo, 
 se recomienda revisar y documentar con cuidado los valores faltantes antes de tomar decisiones importantes, 
