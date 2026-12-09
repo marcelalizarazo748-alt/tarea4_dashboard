@@ -145,19 +145,8 @@ with tab3:
 with tab4:
     st.subheader("Hallazgos clave para audiencia no técnica")
     st.write(
-        "Resume aquí en lenguaje claro qué revela el análisis sobre la esperanza de vida "
-        "(por ejemplo, cómo cambia según el nivel de desarrollo de los países y qué patrones sobresalen)."
-    )
-    # 6. Hallazgos (narrativa para audiencia no técnica, con el conjunto completo)
-# ---------------------------------------------------------------------------
-with tab_hal:
-    st.caption(f"Los hallazgos se refieren al conjunto completo de datos ({len(df)} pingüinos), sin filtros.")
-    texto, graficos = st.columns([3, 2])
-
-    with texto:
-        st.markdown(
-            """
-#### ¿Qué analicé?
+        """
+        #### ¿Qué analicé?
 Revisé las medidas de 333 pingüinos de tres especies (Adelie, Chinstrap y Gentoo) que viven en tres islas
 del archipiélago Palmer, en la Antártida, registradas entre 2007 y 2009. De cada pingüino se midió el pico,
 la aleta y el peso, y se anotó su sexo.
@@ -181,4 +170,4 @@ Hacer el seguimiento del peso por separado para cada especie y sexo, y usar el l
 referencia rápida del tamaño cuando no sea posible pesar al animal. También conviene ampliar el registro a
 más años para detectar cambios en el tiempo.
 """
-        )
+    )
