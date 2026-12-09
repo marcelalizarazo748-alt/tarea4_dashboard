@@ -124,7 +124,7 @@ with tab2:
             st.pyplot(fig2)
             plt.close(fig2)
 
-        # 3. Proporción por Status o Top 5 países
+        # 3. Proporción por Status
         status_counts = dff["Status"].dropna().value_counts()
         fig3, ax3 = plt.subplots(figsize=(6, 4))
         if len(status_counts) > 1:
@@ -163,7 +163,7 @@ with tab3:
         m2.metric("Media Developing", f"{le_devg.mean():.1f} años")
         m3.metric("Diferencia promedio", f"+{dif_medias:.1f} años")
 
-        st.markdown("### Interpretación en lenguaje claro")
+        st.markdown("### Interpretación")
         if p_val < 0.05:
             st.success(
                 f"Los países catalogados como **Developed** registran en promedio **{le_dev.mean():.1f} años** "
@@ -186,7 +186,7 @@ with tab3:
         st.warning("No hay suficientes registros válidos para ejecutar la prueba estadística.")
         
 with tab4:
-    st.subheader("Hallazgos clave para audiencia no técnica")
+    st.subheader("Hallazgos")
     st.write(
         """
         #### ¿Qué analicé?
@@ -205,6 +205,9 @@ porque las diferencias de escala y las condiciones particulares de cada grupo o 
 También implica que los datos faltantes no son un detalle menor: si existen vacíos relevantes y no se consideran, pueden distorsionar la lectura real del panorama.
 
 #### ¿Qué se recomendaría?
-En salud pública, conviene usar estos hallazgos como guía para orientar dónde enfocar acciones, recursos y programas de prevención, especialmente en los grupos con mayor rezago. Al mismo tiempo, se recomienda revisar y documentar con cuidado los valores faltantes antes de tomar decisiones importantes, evitando conclusiones apresuradas cuando falte información clave.
+En salud pública, conviene usar estos hallazgos como guía para orientar dónde enfocar acciones, 
+recursos y programas de prevención, especialmente en los grupos con mayor rezago. Al mismo tiempo, 
+se recomienda revisar y documentar con cuidado los valores faltantes antes de tomar decisiones importantes, 
+evitando conclusiones apresuradas cuando falte información clave.
 """
     )
