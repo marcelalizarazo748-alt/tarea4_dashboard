@@ -148,3 +148,37 @@ with tab4:
         "Resume aquí en lenguaje claro qué revela el análisis sobre la esperanza de vida "
         "(por ejemplo, cómo cambia según el nivel de desarrollo de los países y qué patrones sobresalen)."
     )
+    # 6. Hallazgos (narrativa para audiencia no técnica, con el conjunto completo)
+# ---------------------------------------------------------------------------
+with tab_hal:
+    st.caption(f"Los hallazgos se refieren al conjunto completo de datos ({len(df)} pingüinos), sin filtros.")
+    texto, graficos = st.columns([3, 2])
+
+    with texto:
+        st.markdown(
+            """
+#### ¿Qué analicé?
+Revisé las medidas de 333 pingüinos de tres especies (Adelie, Chinstrap y Gentoo) que viven en tres islas
+del archipiélago Palmer, en la Antártida, registradas entre 2007 y 2009. De cada pingüino se midió el pico,
+la aleta y el peso, y se anotó su sexo.
+
+#### ¿Qué encontré?
+- Los Gentoo son claramente los más grandes: pesan en promedio 5,1 kg, frente a cerca de 3,7 kg de las
+  otras dos especies.
+- En las tres especies los machos pesan más que las hembras, en promedio unos 680 gramos. Esta diferencia
+  es demasiado grande para ser casualidad.
+- Los pingüinos con aletas más largas tienden a pesar más.
+- Cada isla alberga una combinación distinta de especies: los Gentoo solo se registraron en Biscoe y los
+  Chinstrap solo en Dream.
+
+#### ¿Qué significa?
+Hablar del «peso promedio de un pingüino» de la zona, sin separar por especie y sexo, da una cifra
+engañosa, porque mezcla grupos muy distintos. Además, las diferencias entre islas reflejan sobre todo qué
+especies viven en cada una.
+
+#### ¿Qué se recomendaría?
+Hacer el seguimiento del peso por separado para cada especie y sexo, y usar el largo de la aleta como una
+referencia rápida del tamaño cuando no sea posible pesar al animal. También conviene ampliar el registro a
+más años para detectar cambios en el tiempo.
+"""
+        )
