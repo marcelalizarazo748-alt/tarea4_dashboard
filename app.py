@@ -140,8 +140,51 @@ with tab2:
 
 with tab3:
     st.subheader("Validación estadística")
-    st.info("Aquí puedes mostrar los resultados de tu prueba estadística de la Tarea 3 (estadístico, valor p y conclusión).")
+    st.caption(
+        "Comparación de la esperanza de vida promedio entre países clasificados como "
+        "Developed y Developing usando una prueba t de Student para muestras independientes."
+    )
 
+    le_dev = pd.to_numeric(
+        datos.loc[datos["Status"] == "Developed", "Life expectancy"],
+        errors="coerce",
+    ).dropna()
+    le_devg = pd.to_numeric(
+        datos.loc[datos["Status"] == "Developing", "Life expectancy"],
+        errors="coerce",
+    ).dropna()
+
+    if len(le_dev) > 1 and len(le_devg) > 1:
+        t_stat, p_val = stats.ttest_ind(le_dev, le_devg, equal_var=False)
+        dif_medias = le_dev.mean() - le_devg.mean()
+
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Media Developed", f"{le_dev.mean():.1f} años")
+        m2.metric("Media Developing", f"{le_devg.mean():.1f} años")
+        m3.metric("Diferencia promedio", f"+{dif_medias:.1f} años")
+
+        st.markdown("### Interpretación en lenguaje claro")
+        if p_val < 0.05:
+            st.success(
+                f"Los países catalogados como **Developed** registran en promedio **{le_dev.mean():.1f} años** "
+                f"de esperanza de vida, frente a **{le_devg.mean():.1f} años** en los países **Developing** "
+                f"(una brecha cercana a **{dif_medias:.1f} años**). Esta diferencia es consistente y no "
+                f"parece deberse simplemente a la casualidad en los datos."
+            )
+        else:
+            st.info(
+                f"Con los datos disponibles, la diferencia promedio entre **Developed** ({le_dev.mean():.1f} años) "
+                f"y **Developing** ({le_devg.mean():.1f} años) no resulta lo bastante marcada como para "
+                f"descartar que se deba a la variación normal de la muestra."
+            )
+
+        with st.expander("Ver detalle técnico de la prueba"):
+            st.write(f"- Estadístico t: `{t_stat:.4f}`")
+            st.write(f"- Valor p (p-value): `{p_val:.4e}`")
+            st.write(f"- Registros válidos en Developed: `{len(le_dev)}` | en Developing: `{len(le_devg)}`")
+    else:
+        st.warning("No hay suficientes registros válidos para ejecutar la prueba estadística.")
+        
 with tab4:
     st.subheader("Hallazgos clave para audiencia no técnica")
     st.write(
