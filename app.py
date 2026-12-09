@@ -1,0 +1,150 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+import streamlit as st
+from scipy import stats
+
+
+st.title("Dashboard Life Expectancy Data")
+@st.cache_data
+def cargar_datos():
+    datos = pd.read_csv("Life Expectancy Data.csv", sep=";", decimal=".")
+    datos.columns = datos.columns.str.strip()
+    datos["Life expectancy"] = pd.to_numeric(datos["Life expectancy"], errors="coerce")
+    return datos
+datos = cargar_datos()
+
+with st.sidebar:
+    st.header("Filtros")
+
+    opciones_status = sorted(datos["Status"].dropna().unique())
+    status_elegidos = st.multiselect(
+        "Status",
+        options=opciones_status,
+        default=opciones_status,
+    )
+
+    le_total = datos["Life expectancy"].dropna()
+    min_le = float(le_total.min())
+    max_le = float(le_total.max())
+
+    rango_le = st.slider(
+        "Life Expectancy",
+        min_value=min_le,
+        max_value=max_le,
+        value=(min_le, max_le),
+    )
+
+status_activos = status_elegidos if len(status_elegidos) > 0 else opciones_status
+
+dff = datos[
+    datos["Status"].isin(status_activos)
+    & datos["Life expectancy"].between(rango_le[0], rango_le[1])
+].copy()
+
+# Métricas sobre el subconjunto filtrado (dff)
+le_sel = dff["Life expectancy"].dropna()
+
+c1, c2, c3 = st.columns(3)
+c1.metric("Registros", len(dff), delta=f"{len(dff) - len(datos)} vs. {len(datos)}")
+c2.metric(
+    "Valor medio",
+    f"{le_sel.mean():.1f}" if not le_sel.empty else "N/A",
+    delta=f"{le_sel.mean() - 69.22:+.1f} vs. ref. (69.2)" if not le_sel.empty else None,
+)
+c3.metric(
+    "Desviación estándar",
+    f"{le_sel.std():.1f}" if len(le_sel) > 1 else "N/A",
+    delta=f"{le_sel.std() - 9.52:+.1f} vs. ref. (9.5)" if len(le_sel) > 1 else None,
+)
+
+
+st.dataframe(dff, use_container_width=True)
+st.write(len(dff))
+
+
+
+tab1, tab2, tab3, tab4 = st.tabs([
+    "Exploración de datos",
+    "Visualizaciones",
+    "Validación estadística",
+    "Hallazgos",
+])
+
+with tab1:
+    st.subheader("Métricas del subconjunto filtrado")
+    le_sel = pd.to_numeric(dff["Life expectancy"], errors="coerce").dropna()
+
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Registros", len(dff), delta=f"{len(dff) - 2938} vs. 2,938")
+    c2.metric(
+        "Valor medio",
+        f"{le_sel.mean():.1f}" if not le_sel.empty else "N/A",
+        delta=f"{le_sel.mean() - 69.22:+.1f} vs. ref. (69.2)" if not le_sel.empty else None,
+    )
+    c3.metric(
+        "Desviación estándar",
+        f"{le_sel.std():.1f}" if len(le_sel) > 1 else "N/A",
+        delta=f"{le_sel.std() - 9.52:+.1f} vs. ref. (9.5)" if len(le_sel) > 1 else None,
+    )
+
+    st.subheader("Datos filtrados")
+    st.dataframe(dff, use_container_width=True)
+
+    st.subheader("Resumen de esperanza de vida por Status")
+    dff_num = dff.copy()
+    dff_num["Life expectancy"] = pd.to_numeric(dff_num["Life expectancy"], errors="coerce")
+    resumen_status = dff_num.groupby("Status", dropna=False)["Life expectancy"].describe()
+    st.dataframe(resumen_status, use_container_width=True)
+
+with tab2:
+    st.subheader("Visualizaciones interactivas")
+    if dff.empty:
+        st.warning("No hay datos disponibles para mostrar gráficos con los filtros actuales.")
+    else:
+        # 1. Frecuencia por país (Top 10)
+        top_paises = dff["Country"].dropna().value_counts().head(10)
+        fig1, ax1 = plt.subplots(figsize=(8, 4))
+        sns.barplot(x=top_paises.values, y=top_paises.index, ax=ax1, palette="viridis")
+        ax1.set_title("Top 10 países según registros filtrados")
+        ax1.set_xlabel("Cantidad de registros")
+        ax1.set_ylabel("País")
+        plt.tight_layout()
+        st.pyplot(fig1)
+        plt.close(fig1)
+
+        # 2. Boxplot de GDP
+        gdp_serie = pd.to_numeric(dff["GDP"], errors="coerce").dropna()
+        if not gdp_serie.empty:
+            fig2, ax2 = plt.subplots(figsize=(8, 3.5))
+            sns.boxplot(x=gdp_serie, ax=ax2, color="skyblue")
+            ax2.set_title("Distribución y valores atípicos de GDP")
+            ax2.set_xlabel("GDP")
+            plt.tight_layout()
+            st.pyplot(fig2)
+            plt.close(fig2)
+
+        # 3. Proporción por Status o Top 5 países
+        status_counts = dff["Status"].dropna().value_counts()
+        fig3, ax3 = plt.subplots(figsize=(6, 4))
+        if len(status_counts) > 1:
+            ax3.pie(status_counts.values, labels=status_counts.index, autopct="%1.1f%%", startangle=90)
+            ax3.set_title("Proporción de registros según Status")
+        else:
+            top_prop = dff["Country"].dropna().value_counts().head(5)
+            ax3.pie(top_prop.values, labels=top_prop.index, autopct="%1.1f%%", startangle=90)
+            ax3.set_title("Proporción en los 5 países con más registros")
+        plt.tight_layout()
+        st.pyplot(fig3)
+        plt.close(fig3)
+
+with tab3:
+    st.subheader("Validación estadística")
+    st.info("Aquí puedes mostrar los resultados de tu prueba estadística de la Tarea 3 (estadístico, valor p y conclusión).")
+
+with tab4:
+    st.subheader("Hallazgos clave para audiencia no técnica")
+    st.write(
+        "Resume aquí en lenguaje claro qué revela el análisis sobre la esperanza de vida "
+        "(por ejemplo, cómo cambia según el nivel de desarrollo de los países y qué patrones sobresalen)."
+    )
