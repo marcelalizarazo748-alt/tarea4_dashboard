@@ -190,27 +190,21 @@ with tab4:
     st.write(
         """
         #### ¿Qué analicé?
-Revisé las medidas de 333 pingüinos de tres especies (Adelie, Chinstrap y Gentoo) que viven en tres islas
-del archipiélago Palmer, en la Antártida, registradas entre 2007 y 2009. De cada pingüino se midió el pico,
-la aleta y el peso, y se anotó su sexo.
+Revisé la información de esperanza de vida y desarrollo usando datos ya depurados, equilibrando las escalas de distintas variables para compararlas de forma justa, 
+resumiendo los patrones principales del conjunto de datos y analizando cada gráfico con información tratada para cumplir los objetivos del estudio.
 
 #### ¿Qué encontré?
-- Los Gentoo son claramente los más grandes: pesan en promedio 5,1 kg, frente a cerca de 3,7 kg de las
-  otras dos especies.
-- En las tres especies los machos pesan más que las hembras, en promedio unos 680 gramos. Esta diferencia
-  es demasiado grande para ser casualidad.
-- Los pingüinos con aletas más largas tienden a pesar más.
-- Cada isla alberga una combinación distinta de especies: los Gentoo solo se registraron en Biscoe y los
-  Chinstrap solo en Dream.
+Encontré diferencias claras en la variabilidad y magnitud de variables como la esperanza de vida
+y el nivel económico (*GDP*): la esperanza de vida se mueve en un rango más acotado,
+mientras que el ingreso económico presenta saltos muy amplios entre países. Además,
+se observan dinámicas propias en las condiciones de salud y una menor expectativa de vida en los adultos en ciertos contextos.
 
 #### ¿Qué significa?
-Hablar del «peso promedio de un pingüino» de la zona, sin separar por especie y sexo, da una cifra
-engañosa, porque mezcla grupos muy distintos. Además, las diferencias entre islas reflejan sobre todo qué
-especies viven en cada una.
+Significa que no podemos leer todos los indicadores bajo la misma regla ni mirar solo promedios generales, 
+porque las diferencias de escala y las condiciones particulares de cada grupo o etapa de vida influyen en los resultados.
+También implica que los datos faltantes no son un detalle menor: si existen vacíos relevantes y no se consideran, pueden distorsionar la lectura real del panorama.
 
 #### ¿Qué se recomendaría?
-Hacer el seguimiento del peso por separado para cada especie y sexo, y usar el largo de la aleta como una
-referencia rápida del tamaño cuando no sea posible pesar al animal. También conviene ampliar el registro a
-más años para detectar cambios en el tiempo.
+En salud pública, conviene usar estos hallazgos como guía para orientar dónde enfocar acciones, recursos y programas de prevención, especialmente en los grupos con mayor rezago. Al mismo tiempo, se recomienda revisar y documentar con cuidado los valores faltantes antes de tomar decisiones importantes, evitando conclusiones apresuradas cuando falte información clave.
 """
     )
